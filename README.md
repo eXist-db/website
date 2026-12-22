@@ -1,5 +1,4 @@
 # eXist-db homepage XAR
-[![Build Status](https://travis-ci.com/eXist-db/website.svg?branch=master)](https://travis-ci.com/eXist-db/website)
 
 This is the homepage app started in March 2014
 
