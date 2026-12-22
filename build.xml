@@ -6,7 +6,9 @@
             <exclude name="build/**"/>
             <exclude name="node_modules/**"/>
             <exclude name="dist/bower_components/**"/>
-            <exclude name=".bowerrc"/>
+            <!-- dotfiles and dot directories at any depth -->
+            <exclude name="**/.*"/>
+            <exclude name="**/.*/**"/>
         </zip>
     </target>
     <target name="clean">
