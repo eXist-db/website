@@ -442,7 +442,7 @@ module.exports = function (grunt) {
                     'components/font-awesome/fonts/**',
                     'components/jquery/dist/**',
                     'components/snap.svg/dist/**',
-                    'components/modernizr/modernizr.js'
+                    'resources/js/modernizr.js'
                 ],
                 dest: 'build/<%=xar.name%>-<%=xar.version%>.zip'
             },

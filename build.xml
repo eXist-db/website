@@ -1,6 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project default="xar" name="bricks" basedir=".">
-    <target name="xar" description="creates subscription xar (support.existsolutions.org)">
+    <property name="npm.modules" location="${basedir}/node_modules"/>
+    <property name="components" location="${basedir}/components"/>
+
+    <condition property="npm.executable" value="npm.cmd" else="npm">
+        <os family="windows"/>
+    </condition>
+
+    <target name="npm" description="installs the frontend libraries listed in package.json">
+        <exec executable="${npm.executable}" dir="${basedir}" failonerror="true">
+            <arg value="ci"/>
+            <arg value="--omit=dev"/>
+        </exec>
+    </target>
+
+    <!--
+        The pages load their libraries from "components/". That directory is not
+        under version control, it is assembled here from the npm packages. Only
+        the files that are served are copied.
+    -->
+    <target name="components" depends="npm" description="copies the frontend libraries from node_modules to components">
+        <delete dir="${components}"/>
+        <copy todir="${components}/animate.css" failonerror="true">
+            <fileset dir="${npm.modules}/animate.css" includes="animate.css,animate.min.css"/>
+        </copy>
+        <copy todir="${components}/bootstrap/dist" failonerror="true">
+            <fileset dir="${npm.modules}/bootstrap/dist"/>
+        </copy>
+        <copy todir="${components}/bxslider-4/dist" failonerror="true">
+            <fileset dir="${npm.modules}/bxslider/dist" includes="images/**,jquery.bxslider.*"/>
+        </copy>
+        <copy todir="${components}/font-awesome" failonerror="true">
+            <fileset dir="${npm.modules}/font-awesome" includes="css/**,fonts/**"/>
+        </copy>
+        <copy todir="${components}/jquery/dist" failonerror="true">
+            <fileset dir="${npm.modules}/jquery/dist"/>
+        </copy>
+        <copy todir="${components}/jquery-waypoints/lib" failonerror="true">
+            <fileset dir="${npm.modules}/waypoints/lib" includes="jquery.waypoints.js,jquery.waypoints.min.js"/>
+        </copy>
+        <copy todir="${components}/snap.svg/dist" failonerror="true">
+            <fileset dir="${npm.modules}/snapsvg/dist"/>
+        </copy>
+        <copy todir="${components}/velocity" failonerror="true">
+            <fileset dir="${npm.modules}/velocity-animate" includes="velocity*.js"/>
+        </copy>
+    </target>
+
+    <target name="xar" depends="components" description="creates subscription xar (support.existsolutions.org)">
         <mkdir dir="${basedir}/build"/>
         <zip basedir="${basedir}" destfile="${basedir}/build/homepage.xar">
             <exclude name="build/**"/>
@@ -13,5 +60,6 @@
     </target>
     <target name="clean">
         <delete dir="${basedir}/build"/>
+        <delete dir="${components}"/>
     </target>
 </project>
