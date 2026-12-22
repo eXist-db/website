@@ -465,7 +465,7 @@ module.exports = function (grunt) {
                     'components/jquery/dist/**',
                     'components/velocity/**',
                     'components/jquery-waypoints/lib/jquery.waypoints.js',
-                    'components/modernizr/modernizr.js',
+                    'resources/js/modernizr.js',
                     'components/snap.svg/**',
                     'components/bxslider-4/dist/**'
                 ],
